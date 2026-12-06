@@ -23,13 +23,12 @@ header{position:sticky;top:0;z-index:60;background:rgba(247,243,236,.96);backdro
 .brand-banner{background:#FFFFFF;border-bottom:1px solid rgba(10,30,40,.12);padding:14px 16px;text-align:center}
 .brand-banner a{display:inline-block}
 .brand-banner img{display:block;width:min(320px,76vw);height:auto;object-fit:contain;margin:0 auto}
-.brandname{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color:var(--deep-blue);text-decoration:none;white-space:nowrap}
-.nav{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.back{flex:0 0 auto;color:var(--deep-blue);border:1px solid rgba(126,84,43,.6);border-radius:999px;padding:5px 14px;text-decoration:none;font-size:14px;letter-spacing:.08em;white-space:nowrap}
+.back:hover{color:var(--natural-wood);border-color:var(--natural-wood)}
+.nav{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;min-width:0}
 .nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--deep-blue);text-decoration:none;font-size:14px;letter-spacing:.08em;white-space:nowrap}
 .nav a:hover{color:var(--natural-wood)}
-.nav .back{color:var(--deep-blue);border:1px solid rgba(126,84,43,.6);border-radius:999px;padding:5px 14px}
-.nav .back:hover{color:var(--natural-wood);border-color:var(--natural-wood)}
 /* ---------- shared ---------- */
 .sec{padding:76px 0 0}
 .sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
@@ -138,10 +137,9 @@ footer{text-align:center;padding:44px 0 10px;font-size:12.5px;color:#8b938f;lett
 </div>
 <header>
   <div class="wrap hd">
-    <a class="brandname" href="#top" data-scroll>點蘊園</a>
+    <a class="back" href="index.html">← 返回評選</a>
     <nav class="nav">
       <a href="#featured" data-scroll>精選</a><a href="#menu" data-scroll>菜單</a><a href="#story" data-scroll>故事</a><a href="#contact" data-scroll>聯絡</a>
-      <a class="back" href="index.html">返回評選</a>
     </nav>
   </div>
 </header>
