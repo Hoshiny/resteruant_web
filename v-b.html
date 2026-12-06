@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>點蘊園 DYY PLANT KITCHEN｜好好吃飯，好好生活</title>
+<meta name="description" content="點蘊園・植物料理：主餐、烤餅、沙拉、鹹派、甜點、湯品與飲品，一餐溫潤，好好生活。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep-blue:#0A1E28;--champagne-gold:#C99E3E;--oat-beige:#EAE1D3;--sage-green:#98A886;--natural-wood:#7E542B;--bg-light:#F7F3EC;--serif:"Noto Serif TC",Georgia,serif;--sans:"Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg-light);color:var(--deep-blue);line-height:1.75;-webkit-font-smoothing:antialiased;padding-bottom:104px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{scroll-margin-top:132px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(10,30,40,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,158,62,.3)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.logobox{position:relative;display:inline-flex;align-items:center;height:38px;flex:0 0 auto}
+.logo{height:38px;width:auto;position:relative;z-index:1;border-radius:6px}
+.logofb{position:absolute;left:2px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:17px;letter-spacing:.1em;color:var(--oat-beige);opacity:0;transition:.3s;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--oat-beige);text-decoration:none;font-size:14px;letter-spacing:.08em;white-space:nowrap}
+.nav a:hover{color:var(--champagne-gold)}
+.nav .back{color:var(--champagne-gold);border:1px solid rgba(201,158,62,.55);border-radius:999px;padding:5px 14px}
+/* ---------- shared ---------- */
+.sec{padding:76px 0 0}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+.kicker{font-size:11.5px;letter-spacing:.3em;color:var(--natural-wood);text-transform:uppercase;white-space:nowrap}
+h2{font-family:var(--serif);font-size:clamp(23px,3.2vw,33px);font-weight:600;letter-spacing:.04em}
+.rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,158,62,.9),transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:999px;font-family:var(--sans);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:.25s}
+.btn.primary{background:var(--deep-blue);color:var(--oat-beige)}
+.btn.ghost{background:transparent;color:var(--deep-blue);border-color:rgba(10,30,40,.28)}
+.btn.gold{background:var(--champagne-gold);color:#241a08}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,30,40,.18)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.price{font-weight:700;color:var(--natural-wood);letter-spacing:.02em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11px;line-height:1.7;padding:1px 9px;border-radius:999px;background:rgba(152,168,134,.2);color:#3d5136;border:1px solid rgba(152,168,134,.55)}
+/* ---------- hero ---------- */
+.hero{padding:54px 0 68px;background:radial-gradient(1100px 620px at 82% -12%,rgba(152,168,134,.26),transparent 70%),var(--bg-light)}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,50px);font-weight:600;line-height:1.34;margin:12px 0 16px}
+.quote{font-family:var(--serif);font-size:clamp(16px,2vw,20px);line-height:1.85;border-left:3px solid var(--champagne-gold);padding-left:18px;color:#2f3d44}
+.hero p.lead{margin-top:14px;color:#546268;max-width:46ch}
+.frame{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--oat-beige),var(--sage-green));box-shadow:0 26px 58px rgba(10,30,40,.22)}
+.frame img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover}
+.frame .ph{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;padding:24px;color:#23302a}
+.frame .ph b{font-family:var(--serif);font-size:clamp(16px,2.2vw,22px)}
+.frame .ph span{font-size:11.5px;letter-spacing:.24em;opacity:.7}
+/* ---------- featured ---------- */
+.fwrap{display:flex;gap:18px;overflow-x:auto;padding:4px 4px 20px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fcard{flex:0 0 296px;scroll-snap-align:start;background:#fff;border:1px solid rgba(126,84,43,.15);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(10,30,40,.08);transition:.28s}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,30,40,.14)}
+.fthumb{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#c9d3bd,var(--sage-green))}
+.fthumb img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover}
+.fthumb .ph{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;color:#22301f}
+.fthumb .ph b{font-family:var(--serif);font-size:18px}
+.fthumb .ph span{font-size:11px;letter-spacing:.22em;opacity:.75}
+.fmeta{padding:15px 18px 19px}
+.fmeta h3{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px}
+/* ---------- menu ---------- */
+.menubar{position:sticky;top:64px;z-index:50;background:rgba(247,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(126,84,43,.16)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:9px 18px;border-radius:999px;border:1px solid rgba(10,30,40,.16);background:#fff;color:var(--deep-blue);font-family:var(--sans);font-size:14px;cursor:pointer;white-space:nowrap;transition:.2s}
+.tab.on{background:var(--deep-blue);color:var(--oat-beige);border-color:var(--deep-blue)}
+.note{background:linear-gradient(90deg,rgba(201,158,62,.17),rgba(201,158,62,.02));border-left:3px solid var(--champagne-gold);border-radius:0 12px 12px 0;padding:14px 18px;font-size:14px;color:#4a5358}
+.panel{display:none;padding:26px 0 44px}
+.panel.on{display:block}
+.pdesc{font-family:var(--serif);font-size:15px;color:#5a676d;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:20px;margin-bottom:28px}
+.dcard{background:#fff;border:1px solid rgba(126,84,43,.15);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(10,30,40,.07)}
+.dcard .dt{aspect-ratio:4/3;background:linear-gradient(135deg,#eae3d6,#c9d3bd)}
+.dcard .dt img{width:100%;height:100%;object-fit:cover}
+.dcard .dm{padding:13px 16px 17px}
+.dcard h4{font-family:var(--serif);font-size:17px;font-weight:600}
+.rows{border-top:1px solid rgba(126,84,43,.22)}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:13px 2px;border-bottom:1px dotted rgba(126,84,43,.4)}
+.rname{flex:0 0 190px;font-family:var(--serif);font-size:16.5px}
+.leader{flex:1 1 40px;border-bottom:1px dotted rgba(126,84,43,.55);transform:translateY(-4px)}
+.rprice{flex:0 0 auto;font-weight:700;color:var(--natural-wood);white-space:nowrap}
+.rtags{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px}
+.rdesc{flex:0 0 100%;font-size:13px;color:#6b777d}
+/* ---------- story & contact ---------- */
+.story{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.story .body{font-size:16px;color:#48555b;white-space:pre-line}
+.spacecard{background:linear-gradient(150deg,var(--oat-beige),#d8ddcd);border-radius:20px;padding:32px;border:1px solid rgba(126,84,43,.18)}
+.spacecard h3{font-family:var(--serif);font-size:21px;margin-bottom:10px}
+.spacecard p{font-size:14.5px;color:#4b585e}
+.contact{background:var(--deep-blue);color:var(--oat-beige);border-radius:22px;padding:38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}
+.contact h3{font-family:var(--serif);font-size:19px;color:var(--champagne-gold);margin-bottom:8px}
+.contact p{font-size:14.5px;white-space:pre-line;opacity:.92}
+.contact a{color:var(--champagne-gold);text-decoration:none;font-size:14px;white-space:nowrap}
+.contact a:hover{text-decoration:underline}
+footer{text-align:center;padding:44px 0 10px;font-size:12.5px;color:#8b938f;letter-spacing:.1em}
+/* ---------- island & modal ---------- */
+.island{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:70;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(10,30,40,.93);backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(10,30,40,.35)}
+.island a,.island button{white-space:nowrap;font-family:var(--sans);font-size:13.5px;padding:10px 17px;border-radius:999px;border:none;cursor:pointer;background:var(--oat-beige);color:var(--deep-blue);text-decoration:none;transition:.2s}
+.island a:hover,.island button:hover{background:#fff}
+.island .gold{background:var(--champagne-gold);color:#241a08}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,30,40,.58);backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.mbox{position:relative;background:var(--bg-light);border-radius:18px;padding:30px;width:100%;max-width:430px;box-shadow:0 30px 70px rgba(10,30,40,.4)}
+.mbox h3{font-family:var(--serif);font-size:23px;margin-bottom:6px}
+.mbox .mp{font-size:13.5px;color:#5a676d}
+.mbox label{display:block;font-size:13px;margin:14px 0 4px;color:#3d4a50}
+.mbox input{width:100%;padding:10px 12px;border:1px solid rgba(10,30,40,.2);border-radius:10px;font-family:var(--sans);font-size:14px;background:#fff}
+.mclose{position:absolute;right:14px;top:10px;font-size:24px;line-height:1;cursor:pointer;color:#77828a;background:none;border:none}
+.mmsg{margin-top:14px;font-size:13.5px;color:var(--natural-wood);min-height:20px}
+@media(max-width:880px){.heroGrid,.story{grid-template-columns:1fr}.sec{padding-top:58px}.hd{height:60px}.menubar{top:60px}.nav{gap:14px}.contact{padding:26px}}
+@media(max-width:560px){.rname{flex:0 0 100%}.island{gap:6px;padding:7px}.island a,.island button{padding:9px 13px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logobox" href="#top" data-scroll><span class="logofb" id="logofb">點蘊園</span><img class="logo" id="logo" src="images/logo.jpg" alt="點蘊園 DYY PLANT KITCHEN"></a>
+    <nav class="nav">
+      <a href="#featured" data-scroll>精選</a><a href="#menu" data-scroll>菜單</a><a href="#story" data-scroll>故事</a><a href="#contact" data-scroll>聯絡</a>
+      <a class="back" href="index.html">返回評選</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap heroGrid">
+    <div>
+      <div class="kicker">DYY PLANT KITCHEN · 植物料理</div>
+      <h1 id="slogan">好好吃飯，好好生活</h1>
+      <p class="quote" id="heroTitle">每一次微小的選擇，都是給自己的一份溫柔。</p>
+      <p class="lead">從一餐、一點、一步開始，慢慢累積對自己的愛護，也慢慢蘊成一方，守護自己的健康園地。</p>
+      <div class="btnrow">
+        <a class="btn primary" href="#menu" data-scroll>瀏覽菜單</a>
+        <button class="btn gold" id="bookHero" type="button">立即訂位</button>
+      </div>
+    </div>
+    <figure class="frame">
+      <div class="ph"><b>實拍主視覺待補</b><span>IMAGES/1.JPG</span></div>
+      <img src="images/1.jpg" alt="點蘊園主視覺" onerror="this.remove()">
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="featured">
+  <div class="wrap sechead"><span class="kicker">SIGNATURE</span><h2>主廚招牌精選</h2><span class="rule"></span></div>
+  <div class="wrap"><div class="fwrap" id="featuredRow"></div></div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap sechead"><span class="kicker">MENU</span><h2>今日菜單</h2><span class="rule"></span></div>
+  <div class="wrap"><p class="note" id="setNote"></p></div>
+  <div class="menubar"><div class="wrap"><div class="tabs" id="tabs"></div></div></div>
+  <div class="wrap" id="panels"></div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div>
+      <div class="sechead"><span class="kicker">STORY</span><h2>品牌故事</h2><span class="rule"></span></div>
+      <p class="body" id="storyBody"></p>
+      <p class="quote" id="storyTitle"></p>
+    </div>
+    <div class="spacecard">
+      <h3>空間理念</h3>
+      <p>以木質、植栽與自然採光交織的空間，保留呼吸與留白；每張桌之間的距離都經過斟酌，讓人願意慢下來，把一餐吃成一種療癒。</p>
+      <p style="margin-top:14px">溫潤木色與鼠尾草綠交疊出安靜的秩序，搭配少量香氛植栽，讓每一次入座都像走進一座城市裡的小型溫室。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap sechead"><span class="kicker">CONTACT</span><h2>交通與訂位</h2><span class="rule"></span></div>
+  <div class="wrap contact">
+    <div><h3>營業時間</h3><p id="hours"></p><p id="closed"></p></div>
+    <div><h3>店舖地址</h3><p id="address"></p><a id="mapLink" href="#" target="_blank" rel="noopener">Google 地圖導航 →</a></div>
+    <div><h3>預約專線</h3><p id="phone"></p><a id="telLink" href="#">直接撥打 →</a></div>
+  </div>
+</section>
+
+<footer>點蘊園 DYY PLANT KITCHEN · 好好吃飯，好好生活</footer>
+
+<div class="island">
+  <a href="#menu" data-scroll>看菜單</a>
+  <button class="gold" id="bookBtn" type="button">立即訂位</button>
+  <a class="gold" id="navBtn" href="#" target="_blank" rel="noopener">一鍵導航</a>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="預約入座">
+    <button class="mclose" id="mclose" type="button" aria-label="關閉">&times;</button>
+    <h3>預約入座</h3>
+    <p class="mp">留下聯絡方式，我們將以電話與您確認座位與到店時間。</p>
+    <label for="mn">姓名</label><input id="mn" placeholder="您的稱呼">
+    <label for="mph">聯絡電話</label><input id="mph" type="tel" placeholder="09xx-xxx-xxx">
+    <label for="mdt">預計日期 / 時間 / 人數</label><input id="mdt" placeholder="例：12/20 12:00，2 位">
+    <div class="btnrow"><button class="btn primary" id="msend" type="button">送出預約</button><a class="btn ghost" id="mtel" href="#">直接撥打店鋪</a></div>
+    <p class="mmsg" id="mmsg"></p>
+  </div>
+</div>
+
+<script src="menu-data.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const priceText=p=>(!p)?'現場供應為主':'NT$ '+p;
+const tagHTML=t=>(t||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('');
+const catEN=n=>{const c=CATEGORY_INFO.find(x=>x.name===n);return c?c.en:''};
+
+/* --- 品牌資訊注入 --- */
+$('#slogan').textContent=STORE_INFO.slogan;
+$('#heroTitle').textContent=STORE_INFO.storyTitle;
+$('#storyTitle').textContent=STORE_INFO.storyTitle;
+$('#storyBody').textContent=STORE_INFO.storyBody;
+$('#setNote').textContent='套餐升級｜'+STORE_INFO.setMealNote;
+$('#hours').textContent=STORE_INFO.hours;
+$('#closed').textContent='公休｜'+STORE_INFO.closedDay;
+$('#address').textContent=STORE_INFO.address;
+$('#phone').textContent=STORE_INFO.phone;
+const mapUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(STORE_INFO.address);
+const telUrl='tel:'+String(STORE_INFO.phone).replace(/[^0-9+]/g,'');
+$('#mapLink').href=mapUrl;$('#navBtn').href=mapUrl;$('#telLink').href=telUrl;$('#mtel').href=telUrl;
+
+/* --- 主廚招牌精選 --- */
+const featured=MENU_ITEMS.filter(i=>i.isFeatured===true&&i.status!=='隱藏');
+$('#featuredRow').innerHTML=featured.map(i=>'<article class="fcard"><div class="fthumb">'+
+  '<div class="ph"><b>'+esc(i.name)+'</b><span>'+esc(catEN(i.category))+'</span></div>'+
+  '<img src="images/'+esc(i.image)+'" alt="'+esc(i.name)+'" loading="lazy" onerror="this.remove()"></div>'+
+  '<div class="fmeta"><h3>'+esc(i.name)+'</h3><div class="price">'+priceText(i.price)+'</div><div class="tags">'+tagHTML(i.tags)+'</div></div></article>').join('');
+
+/* --- 分類頁籤與雙排版（圖片卡 / 雜誌價目表） --- */
+const cardHTML=i=>'<div class="dcard" data-id="'+esc(i.id)+'"><div class="dt"><img src="images/'+esc(i.image)+'" alt="'+esc(i.name)+'" loading="lazy"></div>'+
+  '<div class="dm"><h4>'+esc(i.name)+'</h4><div class="price">'+priceText(i.price)+'</div><div class="tags">'+tagHTML(i.tags)+'</div></div></div>';
+const rowHTML=i=>'<div class="row"><span class="rname">'+esc(i.name)+'</span><span class="leader"></span><span class="rprice">'+priceText(i.price)+'</span>'+
+  '<span class="rtags">'+tagHTML(i.tags)+'</span><p class="rdesc">'+esc(i.description||'')+'</p></div>';
+const tabs=$('#tabs'),panels=$('#panels');
+CATEGORY_INFO.forEach((c,idx)=>{
+  const b=document.createElement('button');b.className='tab'+(idx===0?' on':'');b.type='button';b.textContent=c.name;b.dataset.cat=c.name;tabs.appendChild(b);
+  const items=MENU_ITEMS.filter(m=>m.category===c.name&&m.status!=='隱藏');
+  const p=document.createElement('div');p.className='panel'+(idx===0?' on':'');p.dataset.cat=c.name;
+  p.innerHTML='<p class="pdesc">'+esc(c.desc)+'</p><div class="cards">'+items.filter(m=>m.image).map(cardHTML).join('')+'</div>'+
+    '<div class="rows">'+items.filter(m=>!m.image).map(rowHTML).join('')+'</div>';
+  panels.appendChild(p);
+});
+/* 圖片載入失敗 → 自動切換為雜誌價目表排版 */
+$$('#panels img').forEach(img=>img.addEventListener('error',function(){
+  const card=this.closest('.dcard');if(!card)return;
+  const item=MENU_ITEMS.find(m=>m.id===card.dataset.id);if(!item)return;
+  const rows=card.closest('.panel').querySelector('.rows');
+  card.remove();rows.insertAdjacentHTML('beforeend',rowHTML(item));
+},{once:true}));
+tabs.addEventListener('click',e=>{
+  const b=e.target.closest('.tab');if(!b)return;
+  $$('.tab',tabs).forEach(t=>t.classList.toggle('on',t===b));
+  $$('.panel',panels).forEach(p=>p.classList.toggle('on',p.dataset.cat===b.dataset.cat));
+  tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.clientWidth/2,behavior:'smooth'});
+});
+
+/* --- 平滑捲動（不寫入 history，手機返回鍵不跳出） --- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-scroll]');if(!a)return;e.preventDefault();
+  const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});
+});
+$('#logo').addEventListener('error',function(){this.style.display='none';$('#logofb').style.opacity=1;});
+
+/* --- 預約彈窗（背景遮罩 + Esc 關閉） --- */
+function openBooking(){
+  if(STORE_INFO.bookingUrl){window.open(STORE_INFO.bookingUrl,'_blank','noopener');return;}
+  $('#modal').classList.add('on');document.body.style.overflow='hidden';$('#mn').focus();
+}
+function closeBooking(){$('#modal').classList.remove('on');document.body.style.overflow='';}
+$('#bookBtn').addEventListener('click',openBooking);
+$('#bookHero').addEventListener('click',openBooking);
+$('#mclose').addEventListener('click',closeBooking);
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeBooking();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBooking();});
+$('#msend').addEventListener('click',()=>{
+  const n=$('#mn').value.trim(),p=$('#mph').value.trim();
+  $('#mmsg').textContent=(n&&p)?'已收到 '+n+' 的預約資訊，我們將以 '+p+' 與您聯絡確認，謝謝！':'請填寫姓名與聯絡電話，方便我們與您聯絡。';
+});
+</script>
+</body>
+</html>
