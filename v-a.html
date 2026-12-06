@@ -37,7 +37,7 @@
     .top-logo-bar {
       background-color: var(--white);
       width: 100%;
-      padding: 14px 16px;
+      padding: 20px 16px;
       border-bottom: 1px solid rgba(126, 84, 43, 0.15);
       display: flex;
       justify-content: center;
@@ -80,7 +80,7 @@
     .logo-wrapper img {
       display: block;
       width: 100%;
-      max-width: 240px;
+      max-width: 320px;
       height: auto;
       object-fit: contain;
     }
@@ -799,7 +799,7 @@
     /* 窄螢幕：Logo 縮小避免與返回連結重疊；dock 按鈕保持不換行 */
     @media (max-width: 480px) {
       .logo-wrapper img {
-        max-width: 168px;
+        max-width: min(240px, 68vw);
       }
 
       .back-to-review {
@@ -832,7 +832,7 @@
   <header class="top-logo-bar">
     <a class="back-to-review" href="index.html" title="返回評選頁面">← 返回評選</a>
     <div class="logo-wrapper" id="btnHomeLogo" title="回到首頁">
-      <img src="images/logo.jpg" alt="點蘊園 DYY PLANT KITCHEN" />
+      <img src="images/logo.png" alt="點蘊園 DYY PLANT KITCHEN" />
     </div>
   </header>
 

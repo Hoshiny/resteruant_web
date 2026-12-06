@@ -7,35 +7,38 @@
 <style>
   :root{
     --ink:#0A1E28;
-    --ink-soft:#15303d;
+    --ink-soft:#33525E;
     --gold:#C99E3E;
     --oat:#EAE1D3;
-    --sage:#98A886;
+    --paper:#FFFFFF;
+    --sand:#F7F3EC;
+    --wood:#7E542B;
+    --sage:#5E7A6B;
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ height:100%; }
   body{
-    background:var(--ink);
-    color:var(--oat);
+    background-color:var(--sand);
+    background-image:linear-gradient(180deg,#FCFAF5 0%,#F7F3EC 45%,#F0E8DB 100%);
+    color:var(--ink);
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
     line-height:1.75;
     display:flex; flex-direction:column; align-items:center;
     padding:clamp(30px,6vw,74px) 20px 44px;
-    background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(201,158,62,.10),transparent 70%);
   }
   .logo{
-    max-width:240px; width:100%; height:auto; display:block;
-    filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));
+    width:min(320px,75vw); height:auto; display:block;
+    filter:drop-shadow(0 12px 26px rgba(10,30,40,.16));
   }
   h1{
-    margin:24px 0 10px; color:#fff; font-weight:600;
+    margin:24px 0 10px; color:var(--ink); font-weight:600;
     font-size:clamp(23px,4.2vw,38px); letter-spacing:.16em; text-align:center;
   }
   .rule{ width:64px; height:2px; background:var(--gold); margin:16px 0 14px; }
-  .sub{ color:var(--sage); letter-spacing:.34em; font-size:12px; text-align:center; }
+  .sub{ color:var(--wood); letter-spacing:.34em; font-size:12px; text-align:center; }
   .lead{
     max-width:660px; margin:26px 0 46px; text-align:center;
-    color:#b9c6c6; font-size:14.5px;
+    color:var(--ink-soft); font-size:14.5px;
   }
   .hub{
     width:100%; max-width:1040px; display:grid; gap:20px;
@@ -43,28 +46,30 @@
   }
   .card{
     display:block; text-decoration:none; color:inherit;
-    background:var(--ink-soft); border:1px solid rgba(201,158,62,.30);
-    border-radius:4px; padding:30px 26px 26px;
+    background:var(--paper); border:1px solid rgba(126,84,43,.2);
+    border-radius:6px; padding:30px 26px 26px;
+    box-shadow:0 10px 26px rgba(10,30,40,.07);
     transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
   .card:hover{
     transform:translateY(-6px); border-color:var(--gold);
-    box-shadow:0 20px 42px rgba(0,0,0,.45);
+    box-shadow:0 20px 42px rgba(10,30,40,.14);
   }
   .tag{
-    display:inline-block; border:1px solid var(--gold); color:var(--gold);
+    display:inline-block; border:1px solid rgba(126,84,43,.45); color:var(--wood);
     font-size:11px; letter-spacing:.24em; padding:4px 13px; border-radius:999px;
   }
-  .card h2{ margin:16px 0 10px; color:#fff; font-size:21px; font-weight:600; letter-spacing:.05em; }
-  .card p{ color:#b0c0c0; font-size:14px; min-height:72px; }
+  .card h2{ margin:16px 0 10px; color:var(--ink); font-size:21px; font-weight:600; letter-spacing:.05em; }
+  .card p{ color:var(--ink-soft); font-size:14px; min-height:72px; }
   .go{
-    display:inline-block; margin-top:8px; color:var(--gold);
+    display:inline-block; margin-top:8px; color:var(--wood);
     font-size:13px; letter-spacing:.18em; padding-bottom:3px;
-    border-bottom:1px solid rgba(201,158,62,.45);
+    border-bottom:1px solid rgba(126,84,43,.35);
   }
+  .card:hover .go{ color:var(--gold); border-bottom-color:rgba(201,158,62,.6); }
   footer{
     margin-top:auto; padding-top:48px; text-align:center;
-    color:#6f8383; font-size:12px; letter-spacing:.14em;
+    color:var(--sage); font-size:12px; letter-spacing:.14em;
   }
   @media(max-width:680px){
     .hub{ grid-template-columns:1fr; }
@@ -73,7 +78,7 @@
 </style>
 </head>
 <body>
-  <img class="logo" src="images/logo.jpg" alt="點蘊園 DYY PLANT KITCHEN" />
+  <img class="logo" src="images/logo.png" alt="點蘊園 DYY PLANT KITCHEN" />
 
   <h1>點蘊園官網風格評選</h1>
   <div class="rule"></div>
