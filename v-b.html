@@ -20,9 +20,10 @@ section{scroll-margin-top:132px}
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:60;background:rgba(10,30,40,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,158,62,.3)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
-.logobox{position:relative;display:inline-flex;align-items:center;height:38px;flex:0 0 auto}
-.logo{height:38px;width:auto;position:relative;z-index:1;border-radius:6px}
-.logofb{position:absolute;left:2px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:17px;letter-spacing:.1em;color:var(--oat-beige);opacity:0;transition:.3s;white-space:nowrap}
+.brand-banner{background:#FFFFFF;border-bottom:1px solid rgba(10,30,40,.12);padding:14px 16px;text-align:center}
+.brand-banner a{display:inline-block}
+.brand-banner img{display:block;width:min(300px,72vw);height:auto;object-fit:contain;margin:0 auto}
+.brandname{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color:var(--deep-blue);background:#fff;border-radius:6px;padding:5px 12px;text-decoration:none;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--oat-beige);text-decoration:none;font-size:14px;letter-spacing:.08em;white-space:nowrap}
@@ -131,9 +132,12 @@ footer{text-align:center;padding:44px 0 10px;font-size:12.5px;color:#8b938f;lett
 </style>
 </head>
 <body>
+<div class="brand-banner">
+  <a href="#top" data-scroll><img src="images/logo.jpg" alt="點蘊園 DYY PLANT KITCHEN" onerror="this.remove()"></a>
+</div>
 <header>
   <div class="wrap hd">
-    <a class="logobox" href="#top" data-scroll><span class="logofb" id="logofb">點蘊園</span><img class="logo" id="logo" src="images/logo.jpg" alt="點蘊園 DYY PLANT KITCHEN"></a>
+    <a class="brandname" href="#top" data-scroll>點蘊園</a>
     <nav class="nav">
       <a href="#featured" data-scroll>精選</a><a href="#menu" data-scroll>菜單</a><a href="#story" data-scroll>故事</a><a href="#contact" data-scroll>聯絡</a>
       <a class="back" href="index.html">返回評選</a>
@@ -315,7 +319,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-scroll]');if(!a)return;e.preventDefault();
   const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});
 });
-$('#logo').addEventListener('error',function(){this.style.display='none';$('#logofb').style.opacity=1;});
+var lg=$('#logo');if(lg)lg.addEventListener('error',function(){this.style.display='none';var fb=$('#logofb');if(fb)fb.style.opacity=1;});
 
 /* --- 預約彈窗（背景遮罩 + Esc 關閉） --- */
 function openBooking(){

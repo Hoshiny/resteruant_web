@@ -39,7 +39,7 @@
   }
   .hub{
     width:100%; max-width:1040px; display:grid; gap:20px;
-    grid-template-columns:repeat(auto-fit,minmax(265px,1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
   .card{
     display:block; text-decoration:none; color:inherit;
@@ -66,6 +66,10 @@
     margin-top:auto; padding-top:48px; text-align:center;
     color:#6f8383; font-size:12px; letter-spacing:.14em;
   }
+  @media(max-width:680px){
+    .hub{ grid-template-columns:1fr; }
+    .card p{ min-height:0; }
+  }
 </style>
 </head>
 <body>
@@ -74,7 +78,7 @@
   <h1>點蘊園官網風格評選</h1>
   <div class="rule"></div>
   <p class="sub">DYY PLANT KITCHEN</p>
-  <p class="lead">請選擇要瀏覽的網頁版本。三個方案各有不同的視覺語言與操作邏輯，請依品牌氣質與閱讀習慣挑選最合適的一版。</p>
+  <p class="lead">請選擇要瀏覽的網頁版本。四個方案各有不同的視覺語言與操作邏輯，請依品牌氣質與閱讀習慣挑選最合適的一版。</p>
 
   <main class="hub">
     <a class="card" href="v-a.html">
@@ -95,6 +99,13 @@
       <span class="tag">方案 C</span>
       <h2>實圖食慾牆＋素別篩選</h2>
       <p>主打食物實拍大牆，內建全素／蛋奶素／無麩質快速篩選，三秒找到今天想吃的。</p>
+      <span class="go">進入版本 →</span>
+    </a>
+
+    <a class="card" href="v-d.html">
+      <span class="tag">方案 D</span>
+      <h2>融合定案候選版</h2>
+      <p>大招牌門面、三入口平滑捲動、6 頁翻頁紙本菜單與長輩友善高對比排版</p>
       <span class="go">進入版本 →</span>
     </a>
   </main>
