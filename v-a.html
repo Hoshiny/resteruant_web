@@ -6,7 +6,7 @@
   <title>點蘊園 DYY PLANT KITCHEN｜好好吃飯，好好生活</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --deep-blue: #0A1E28;      /* 點蘊深藍 */
@@ -27,7 +27,7 @@
     body {
       background-color: var(--oat-beige);
       color: var(--deep-blue);
-      font-family: "Noto Serif TC", "DFKai-SB", "BiauKai", "標楷體", serif;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
       line-height: 1.75;
       padding-bottom: 90px;
       -webkit-font-smoothing: antialiased;
@@ -37,11 +37,35 @@
     .top-logo-bar {
       background-color: var(--white);
       width: 100%;
-      padding: 24px 16px 20px;
+      padding: 14px 16px;
       border-bottom: 1px solid rgba(126, 84, 43, 0.15);
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
+    }
+
+    /* 低調的「返回評選」連結（置於左上角，不影響 Logo 置中） */
+    .back-to-review {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--natural-wood);
+      text-decoration: none;
+      white-space: nowrap;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .back-to-review:hover,
+    .back-to-review:focus-visible {
+      opacity: 1;
+      color: var(--champagne-gold);
     }
 
     .logo-wrapper {
@@ -56,7 +80,7 @@
     .logo-wrapper img {
       display: block;
       width: 100%;
-      max-width: 400px;
+      max-width: 240px;
       height: auto;
       object-fit: contain;
     }
@@ -71,7 +95,7 @@
     }
 
     .main-slogan {
-      font-family: "Zen Maru Gothic", "Noto Serif TC", "DFKai-SB", "標楷體", serif;
+      font-family: "Noto Serif TC", "Noto Sans TC", serif;
       font-size: clamp(1.45rem, 4.5vw, 2rem);
       font-weight: 700;
       color: var(--natural-wood);
@@ -594,6 +618,7 @@
       z-index: 100;
       width: max-content;
       max-width: 94vw;
+      white-space: nowrap;
     }
 
     .dock-btn {
@@ -610,6 +635,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
     }
 
     .dock-btn.highlight {
@@ -654,12 +680,157 @@
       color: var(--natural-wood);
       margin-bottom: 20px;
     }
+
+    /* ============ v-a 精修：字體階層 / 無圖 fallback / 窄螢幕 ============ */
+
+    /* 標題用襯線（Noto Serif TC），內文、價格、英文用 sans（Noto Sans TC） */
+    h1, h2, h3, h4,
+    .main-slogan,
+    .pillar-title,
+    .cat-title,
+    .dish-name,
+    .contact-label,
+    .tag-badge {
+      font-family: "Noto Serif TC", "Noto Sans TC", serif;
+    }
+
+    .pillar-en,
+    .cat-fallback-en,
+    .dish-photo-label,
+    .dock-btn,
+    .crumb-btn,
+    .cat-desc,
+    .dish-price {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* 分類無封面圖：質感品牌漸層底 + 乾淨的英文分類名與中文標題 */
+    .cat-cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #0A1E28 0%, #2F4A45 55%, #7E542B 100%);
+      color: var(--white);
+    }
+
+    .cat-fallback-en {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      line-height: 1.4;
+    }
+
+    .cat-fallback-zh {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      opacity: 0.85;
+    }
+
+    /* 菜色無照片：保留與照片完全一致的版面尺寸，避免名稱／價格對齊線跳動 */
+    .dish-photo-slot {
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(126, 84, 43, 0.15);
+      background: linear-gradient(135deg, #0A1E28 0%, #2F4A45 58%, #7E542B 100%);
+    }
+
+    .dish-photo-slot > .dish-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 0;
+      object-fit: cover;
+    }
+
+    .dish-photo-text {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--oat-beige);
+      text-align: center;
+      padding: 10px;
+    }
+
+    .dish-photo-slot.is-text .dish-photo-text {
+      display: flex;
+    }
+
+    .dish-photo-glyph {
+      font-family: "Noto Serif TC", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.08em;
+    }
+
+    .dish-photo-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      opacity: 0.7;
+    }
+
+    .dish-item.no-photo {
+      background: linear-gradient(180deg, var(--bg-light) 0%, #F1EBE0 100%);
+    }
+
+    .dish-item.no-photo .dish-price {
+      color: var(--deep-blue);
+      opacity: 0.72;
+      font-weight: 500;
+    }
+
+    /* 窄螢幕：Logo 縮小避免與返回連結重疊；dock 按鈕保持不換行 */
+    @media (max-width: 480px) {
+      .logo-wrapper img {
+        max-width: 168px;
+      }
+
+      .back-to-review {
+        font-size: 0.72rem;
+        left: 10px;
+      }
+
+      .floating-dock {
+        padding: 6px 8px;
+        gap: 4px;
+      }
+
+      .dock-btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .dish-photo-slot {
+        width: 100%;
+        height: 190px;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- 頂部純白置中 Logo -->
   <header class="top-logo-bar">
+    <a class="back-to-review" href="index.html" title="返回評選頁面">← 返回評選</a>
     <div class="logo-wrapper" id="btnHomeLogo" title="回到首頁">
       <img src="images/logo.jpg" alt="點蘊園 DYY PLANT KITCHEN" />
     </div>
@@ -814,7 +985,32 @@
   <script src="menu-data.js"></script>
   <script>
     (function () {
-      function showPanel(panelId) {
+      /* ===== Hash 路由：#home / #story / #menu / #menu/<分類> / #contact ===== */
+      var lastPushedHash = null;
+
+      function getCurrentHash() {
+        return (window.location.hash || '').replace(/^#/, '');
+      }
+
+      function safeDecode(str) {
+        try {
+          return decodeURIComponent(str);
+        } catch (err) {
+          return str;
+        }
+      }
+
+      function buildHash(panelId, subParam) {
+        if (panelId === 'menu-items') {
+          return 'menu/' + encodeURIComponent(subParam || '');
+        }
+        if (panelId === 'menu-cats') {
+          return 'menu';
+        }
+        return panelId;
+      }
+
+      function showPanel(panelId, subParam, pushHash) {
         var panels = document.querySelectorAll('.view-panel');
         for (var i = 0; i < panels.length; i++) {
           panels[i].classList.remove('active');
@@ -823,6 +1019,14 @@
         if (target) {
           target.classList.add('active');
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // pushHash !== false 時同步寫入網址雜湊，讓手機返回鍵可逐層退回
+        if (pushHash !== false) {
+          var nextHash = buildHash(panelId, subParam);
+          if (getCurrentHash() !== nextHash) {
+            lastPushedHash = nextHash;
+            window.location.hash = nextHash;
+          }
         }
       }
 
@@ -872,13 +1076,18 @@
           var card = document.createElement('div');
           card.className = 'cat-card';
 
+          // 無封面圖時改顯示「質感品牌漸層底 + 乾淨的英文分類名 + 中文標題」
+          var fallbackInner =
+            '<span class="cat-fallback-en">' + (cat.en || '') + '</span>' +
+            '<span class="cat-fallback-zh">' + cat.name + '</span>';
+
           var coverHtml = '';
           if (cat.cover) {
             coverHtml =
-              '<img src="' + cat.cover + '" alt="' + cat.name + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
-              '<div class="cat-cover-fallback" style="display:none;">' + cat.en + '<br><small>（放入 ' + cat.cover + ' 即顯示代表照片）</small></div>';
+              '<img src="' + cat.cover + '" alt="' + cat.name + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+              '<div class="cat-cover-fallback" style="display:none;">' + fallbackInner + '</div>';
           } else {
-            coverHtml = '<div class="cat-cover-fallback">' + cat.en + '</div>';
+            coverHtml = '<div class="cat-cover-fallback">' + fallbackInner + '</div>';
           }
 
           card.innerHTML =
@@ -900,7 +1109,7 @@
       }
 
       // 渲染第三層：單一分類菜色清單
-      function openCategoryDishes(catName) {
+      function openCategoryDishes(catName, pushHash) {
         document.getElementById('currentCatCrumb').textContent = catName;
         var listEl = document.getElementById('dishList');
         listEl.innerHTML = '';
@@ -911,21 +1120,30 @@
 
         items.forEach(function (item) {
           var div = document.createElement('div');
-          div.className = 'dish-item';
+          var hasImage = !!item.image;
+          div.className = hasImage ? 'dish-item' : 'dish-item no-photo';
 
-          var imgHtml = '';
-          if (item.image) {
-            imgHtml = '<img class="dish-photo" src="images/' + item.image + '" alt="' + item.name + '" onerror="this.style.display=\'none\';" />';
-          }
+          // 無照片（以及照片載入失敗時）改以乾淨的文字品牌色塊呈現，
+          // 尺寸與照片完全一致，避免有圖／無圖時名稱與價格對齊線跳動
+          var photoSlot =
+            '<div class="dish-photo-slot' + (hasImage ? '' : ' is-text') + '">' +
+              (hasImage
+                ? '<img class="dish-photo" src="images/' + item.image + '" alt="' + item.name + '" onerror="this.parentNode.classList.add(\'is-text\'); this.remove();" />'
+                : '') +
+              '<span class="dish-photo-text">' +
+                '<span class="dish-photo-glyph">' + (item.name || '').charAt(0) + '</span>' +
+                '<span class="dish-photo-label">DYY PLANT KITCHEN</span>' +
+              '</span>' +
+            '</div>';
 
-          var priceText = item.price && item.price > 0 ? 'NT$ ' + item.price : '門市時價 / 洽詢';
+          var priceText = item.price && item.price > 0 ? 'NT$ ' + item.price : '現場供應為主';
           var tagsHtml = (item.tags || []).map(function (t) {
             var cls = t.indexOf('招牌') !== -1 ? 'tag-badge featured' : 'tag-badge';
             return '<span class="' + cls + '">' + t + '</span>';
           }).join('');
 
           div.innerHTML =
-            imgHtml +
+            photoSlot +
             '<div class="dish-info">' +
               '<div class="dish-header">' +
                 '<div class="dish-name">' + item.name + '</div>' +
@@ -938,7 +1156,7 @@
           listEl.appendChild(div);
         });
 
-        showPanel('menu-items');
+        showPanel('menu-items', catName, pushHash);
       }
 
       // 綁定所有點擊事件（完全使用標準 DOM EventListener）
@@ -964,6 +1182,45 @@
         });
       }
 
+      // ===== Hash 同步：手機實體／瀏覽器返回鍵可逐層退回 =====
+      function syncFromHash() {
+        var raw = getCurrentHash();
+
+        // 由本頁主動寫入的 hash 已經渲染完成，不需重複處理
+        if (lastPushedHash !== null) {
+          if (raw === lastPushedHash) {
+            lastPushedHash = null;
+            return;
+          }
+          lastPushedHash = null;
+        }
+
+        if (!raw) {
+          showPanel('home', null, false);
+          return;
+        }
+
+        var parts = raw.split('/');
+        var head = parts[0];
+
+        if (head === 'menu') {
+          renderCategories();
+          if (parts.length > 1) {
+            openCategoryDishes(safeDecode(parts.slice(1).join('/')), false);
+          } else {
+            showPanel('menu-cats', null, false);
+          }
+          return;
+        }
+
+        if (head === 'story') { showPanel('story', null, false); return; }
+        if (head === 'contact') { showPanel('contact', null, false); return; }
+
+        showPanel('home', null, false);
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+
       // 訂位彈窗控制
       function handleBooking() {
         if (typeof STORE_INFO !== 'undefined' && STORE_INFO.bookingUrl) {
@@ -974,9 +1231,28 @@
       }
       document.getElementById('btnMainBooking').addEventListener('click', handleBooking);
       document.getElementById('dockBooking').addEventListener('click', handleBooking);
-      document.getElementById('closeModalBtn').addEventListener('click', function () {
+
+      function closeBookingModal() {
         document.getElementById('bookingModal').classList.remove('open');
+      }
+      document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
+
+      // 點擊背景遮罩（e.target === modal）即關閉彈窗
+      document.getElementById('bookingModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+          closeBookingModal();
+        }
       });
+
+      // 按 Esc 鍵關閉彈窗
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) {
+          closeBookingModal();
+        }
+      });
+
+      // 初始化：依網址雜湊決定起始畫面（#home / #story / #menu / #menu/<分類> / #contact）
+      syncFromHash();
     })();
   </script>
 </body>
